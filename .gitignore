@@ -1,0 +1,7 @@
+.vercel
+.env
+.env.local
+node_modules
+*.db
+__pycache__
+.venv

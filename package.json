@@ -1,0 +1,9 @@
+{
+  "name": "smart-campus-ems-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Campus Energy Management System (Lab B-204) — Interactive Whole-Lab Dashboard Simulation deployed on Vercel with Supabase Postgres.",
+  "scripts": {
+    "build": "echo Static build ready in public/"
+  }
+}

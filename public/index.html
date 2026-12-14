@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab B-204 · Smart Campus Energy Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
+</head>
+<body>
+  <!-- Clean Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="22" height="22" rx="5" />
+            <path d="M14 21V9" />
+            <path d="M14 14c3.5 0 6-2.2 6-5.5-3.3 0-6 2.2-6 5.5Z" />
+            <path d="M14 16.5c-3 0-5.2-1.8-5.2-4.5 2.8 0 5.2 1.8 5.2 4.5Z" />
+          </svg>
+        </div>
+        <h1 class="brand-title">Lab B-204</h1>
+        <span class="status-pill pill-auto" id="mode-badge">Autonomous</span>
+      </div>
+
+      <nav class="pill-nav" aria-label="Primary Views">
+        <button class="nav-pill active" data-tab="overview">Overview</button>
+        <button class="nav-pill" data-tab="vision">Vision</button>
+        <button class="nav-pill" data-tab="log">Log</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="clock-readout" id="ws-clock">10:05</span>
+        <button class="sim-trigger" id="btn-open-sim" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="3.5" width="15" height="10.5" rx="2" />
+            <path d="M7 17h6M10 14v3" />
+          </svg>
+          <span>Simulator</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Contextual Exception Strip (hidden during normal autonomous operation) -->
+    <div class="alert-banner hidden" id="alert-banner" role="status"></div>
+
+    <!-- ==================== TAB 1: OVERVIEW (CONCEPT 4 TACTILE HUB) ==================== -->
+    <section class="tab-view active" id="tab-overview">
+      <div class="hub-grid">
+        <!-- LEFT COLUMN: Smart Climate Dial + Lighting & Occupancy -->
+        <div class="hub-col">
+          <article class="card climate-card">
+            <div class="card-head">
+              <div class="card-title-row">
+                <span class="card-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="4" width="15" height="6.5" rx="1.8" />
+                    <path d="M5.5 7.5h9" />
+                    <path d="M6.5 13.5c0 1.2-.8 2-.8 2.8M10 13.5c0 1.2-.8 2-.8 2.8M13.5 13.5c0 1.2-.8 2-.8 2.8" />
+                  </svg>
+                </span>
+                <h2>Smart Climate</h2>
+              </div>
+              <button class="text-action" id="btn-open-override" type="button">Override</button>
+            </div>
+
+            <div class="dial-stage">
+              <button class="dial-step-btn" id="btn-temp-down" type="button" aria-label="Decrease target temperature">&minus;</button>
+              <div class="dial-wrap">
+                <svg class="thermostat-svg" viewBox="0 0 220 210" aria-label="HVAC Setpoint Dial">
+                  <defs>
+                    <linearGradient id="dialGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#1E6B6B" />
+                      <stop offset="55%" stop-color="#B07A50" />
+                      <stop offset="100%" stop-color="#D97336" />
+                    </linearGradient>
+                  </defs>
+                  <g id="dial-ticks" stroke="#D8D4CA" stroke-width="1.5" stroke-linecap="round"></g>
+                  <path id="dial-track" fill="none" stroke="#E8E5DC" stroke-width="10" stroke-linecap="round" />
+                  <path id="dial-arc" fill="none" stroke="url(#dialGrad)" stroke-width="10" stroke-linecap="round" />
+                  <circle id="dial-knob-outer" cx="110" cy="30" r="10" fill="#FFFFFF" stroke="#D97336" stroke-width="3" />
+                </svg>
+                <div class="dial-center">
+                  <div class="dial-temp" id="dial-temp">21.5 &deg;C</div>
+                  <div class="dial-sub" id="dial-sub">Cooling &middot; Target 21.5 &deg;C</div>
+                </div>
+              </div>
+              <button class="dial-step-btn" id="btn-temp-up" type="button" aria-label="Increase target temperature">+</button>
+            </div>
+
+            <div class="climate-footer">
+              <span class="meta-chip" id="climate-room">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.5v4l2.2 1.2"/></svg>
+                Room 22.1 &deg;C
+              </span>
+              <span class="meta-dot">&middot;</span>
+              <span class="meta-chip" id="climate-door">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2.5" width="8" height="11" rx="1"/><circle cx="10" cy="8" r="0.8" fill="currentColor"/></svg>
+                Door Closed
+              </span>
+            </div>
+          </article>
+
+          <article class="card light-occ-card">
+            <div class="card-head">
+              <div class="card-title-row">
+                <span class="card-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 3a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9Z" />
+                    <path d="M7.5 16.5h5" />
+                  </svg>
+                </span>
+                <h2>Lighting &amp; Occupancy</h2>
+              </div>
+              <span class="subtle-tag" id="light-lux-tag">485 lx</span>
+            </div>
+
+            <div class="zone-meter">
+              <div class="zone-row">
+                <span class="zone-label">Zone A</span>
+                <span class="zone-val" id="zone-a-val">60% &middot; 485 lx</span>
+              </div>
+              <div class="tactile-bar">
+                <div class="tactile-fill" id="zone-a-fill" style="width: 60%"></div>
+                <span class="tactile-thumb" id="zone-a-thumb" style="left: 60%"></span>
+              </div>
+            </div>
+
+            <div class="zone-meter">
+              <div class="zone-row">
+                <span class="zone-label">Zone B</span>
+                <span class="zone-val" id="zone-b-val">100%</span>
+              </div>
+              <div class="tactile-bar">
+                <div class="tactile-fill" id="zone-b-fill" style="width: 100%"></div>
+                <span class="tactile-thumb" id="zone-b-thumb" style="left: 100%"></span>
+              </div>
+            </div>
+
+            <div class="occ-block">
+              <div class="zone-row">
+                <span class="zone-label" id="occ-count-label">24 / 30 Students</span>
+                <span class="zone-val" id="occ-privacy-label">RAM-only &middot; 0 saved</span>
+              </div>
+              <div class="seat-pills" id="seat-pills" aria-label="Occupancy seat meter"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- CENTER COLUMN: Deep Forest-Teal Demand Donut + 15-Min Peak Forecast Bars -->
+        <div class="hub-col">
+          <article class="card hero-teal-card">
+            <div class="card-head">
+              <div class="card-title-row">
+                <span class="card-ico ico-light" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+                    <path d="M6.5 6.5a5 5 0 0 0 0 7M13.5 6.5a5 5 0 0 1 0 7M4 4a8.5 8.5 0 0 0 0 12M16 4a8.5 8.5 0 0 1 0 12" />
+                  </svg>
+                </span>
+                <h2>Live Lab Demand</h2>
+              </div>
+              <span class="teal-meta" id="hero-elec-meta">221 V &middot; PF 0.94</span>
+            </div>
+
+            <div class="donut-layout">
+              <div class="donut-wrap">
+                <svg class="donut-svg" viewBox="0 0 180 180" aria-label="Power Breakdown Donut">
+                  <circle cx="90" cy="90" r="68" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="18" />
+                  <g id="donut-segments" transform="rotate(-90 90 90)"></g>
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-kw" id="hero-kw">6.42 kW</div>
+                  <div class="donut-cap" id="hero-cap">of 8.00 kW cap</div>
+                </div>
+              </div>
+
+              <div class="breakdown-list">
+                <div class="bd-row">
+                  <span class="bd-left"><i class="bd-dot dot-hvac"></i>HVAC</span>
+                  <strong class="bd-val" id="bd-hvac">2.98 kW</strong>
+                </div>
+                <div class="bd-row">
+                  <span class="bd-left"><i class="bd-dot dot-benches"></i>Benches</span>
+                  <strong class="bd-val" id="bd-benches">2.34 kW</strong>
+                </div>
+                <div class="bd-row">
+                  <span class="bd-left"><i class="bd-dot dot-it"></i>Critical IT</span>
+                  <strong class="bd-val" id="bd-it">0.65 kW</strong>
+                </div>
+                <div class="bd-row">
+                  <span class="bd-left"><i class="bd-dot dot-light"></i>Lighting</span>
+                  <strong class="bd-val" id="bd-light">0.45 kW</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card forecast-card">
+            <div class="card-head">
+              <h2>15-Min Peak Forecast</h2>
+              <span class="forecast-pill safe" id="forecast-pill">Projected 6.90 kW &middot; Safe</span>
+            </div>
+            <div class="forecast-canvas-wrap">
+              <canvas id="chart-forecast" width="520" height="220"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- RIGHT COLUMN: 2x2 Tactile Relay Switch Tiles + Critical IT Bus -->
+        <div class="hub-col circuits-col">
+          <div class="circuits-header">
+            <span class="live-dot" id="circuits-dot"></span>
+            <h2>Lab Circuits (NC Fail-Safe)</h2>
+          </div>
+
+          <div class="relay-grid" id="relay-grid"></div>
+
+          <article class="critical-bus-card">
+            <div class="crit-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4.5" y="9" width="11" height="8" rx="2" />
+                <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+              </svg>
+            </div>
+            <div class="crit-info">
+              <div class="crit-title">Critical IT Bus</div>
+              <div class="crit-sub" id="crit-bus-sub">Always On &middot; Hardwired &middot; 0.65 kW</div>
+            </div>
+          </article>
+
+          <article class="card mini-feed-card">
+            <div class="card-head compact">
+              <h3>Latest Events</h3>
+              <button class="text-action" id="btn-view-all-logs" type="button">View Log</button>
+            </div>
+            <div class="mini-feed-list" id="mini-feed-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VISION (RAM-ONLY EDGE WEBCAM) ==================== -->
+    <section class="tab-view" id="tab-vision">
+      <div class="two-col-view">
+        <article class="card">
+          <div class="card-head">
+            <h2>Live Local Webcam (Volatile RAM-Only)</h2>
+            <span class="status-pill pill-auto">0 Bytes Uploaded or Saved</span>
+          </div>
+          <p class="body-note">
+            Runs neural-network person detection directly inside your browser's volatile RAM using <strong>TensorFlow.js COCO-SSD</strong>.
+            Zero video frames ever leave your device or touch storage; only the integer <code>student_count</code> updates the Smart HVAC thermostat.
+          </p>
+          <div class="btn-group">
+            <button class="btn-primary" id="btn-start-cam" type="button">Start Live Webcam</button>
+            <button class="btn-secondary" id="btn-stop-cam" type="button" disabled>Stop &amp; Use Simulated</button>
+          </div>
+          <div class="video-stage">
+            <video id="cam-video" autoplay playsinline muted></video>
+            <canvas id="cam-overlay"></canvas>
+            <div class="cam-placeholder" id="cam-placeholder">Camera inactive &middot; Using simulated occupancy</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Privacy Proof &amp; CV Telemetry</h2>
+          </div>
+          <div class="kv-stack">
+            <div class="kv-row"><span>Active Backend</span><strong id="cv-backend">Simulated Occupancy (Edge Twin)</strong></div>
+            <div class="kv-row"><span>Detected Students</span><strong id="cv-count">24 students</strong></div>
+            <div class="kv-row"><span>Inference Latency</span><strong id="cv-latency">34.2 ms</strong></div>
+            <div class="kv-row"><span>Frame Buffer State</span><strong class="txt-sage">Zeroed &amp; Freed (RAM Only)</strong></div>
+            <div class="kv-row"><span>Frames Written to Disk</span><strong class="txt-sage" id="cv-saved">0 frames (0 bytes)</strong></div>
+            <div class="kv-row"><span>Webcam Frames Processed</span><strong id="cv-total">0</strong></div>
+            <div class="kv-row"><span>Resulting HVAC Action</span><strong id="cv-hvac-effect">Cooling &middot; 21.5 &deg;C</strong></div>
+          </div>
+          <div class="sand-callout">
+            <strong>Supabase Schema Privacy Guard:</strong> The Postgres <code>telemetry_snapshots</code> table enforces <code>CHECK (frames_saved_to_disk = 0)</code> and stores only numeric power and occupancy metrics. Zero images or personal identifiers exist in the database.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FULL AUDIT LOG (SUPABASE POSTGRES) ==================== -->
+    <section class="tab-view" id="tab-log">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Autonomous Action &amp; Anomaly Audit Log</h2>
+            <p class="card-sub">Append-only Supabase Postgres ledger &middot; Live simulation telemetry (Part II campus validation pending)</p>
+          </div>
+          <div class="log-head-right">
+            <div class="filter-pills" id="log-filters">
+              <button class="filter-pill active" data-filter="ALL">All</button>
+              <button class="filter-pill" data-filter="CV_HVAC">HVAC</button>
+              <button class="filter-pill" data-filter="PeakShaving">Peak Cap</button>
+              <button class="filter-pill" data-filter="Lighting">Lighting</button>
+              <button class="filter-pill" data-filter="Anomaly">Anomaly</button>
+            </div>
+            <span class="subtle-tag" id="audit-count-meta">Supabase Postgres &middot; Connecting...</span>
+          </div>
+        </div>
+        <div class="clean-table-wrap tall">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th style="width:12%">Time</th>
+                <th style="width:15%">Subsystem</th>
+                <th style="width:31%">Trigger / Score</th>
+                <th style="width:24%">Action Executed</th>
+                <th style="width:18%">Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-audit"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== SLIDE-OVER SIMULATOR DRAWER ==================== -->
+  <div class="drawer-backdrop hidden" id="sim-drawer-backdrop"></div>
+  <aside class="sim-drawer" id="sim-drawer" aria-label="Simulation and Fault-Injection Controls">
+    <div class="drawer-head">
+      <div>
+        <h2>Simulation Controls</h2>
+        <p>Drive Algorithms 1, 2, and 3 live</p>
+      </div>
+      <div class="drawer-head-actions">
+        <button class="btn-secondary sm" id="btn-pause" type="button">Pause</button>
+        <button class="icon-close" id="btn-close-sim" type="button" aria-label="Close simulator">&times;</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <div class="savings-banner" id="savings-pill">Digital Twin vs Static Baseline: 0.0% saved</div>
+
+      <div class="drawer-section">
+        <h3>Defense Scenarios</h3>
+        <div class="scenario-grid">
+          <button class="sc-btn active" data-sc="occupied_normal">1. Occupied Normal</button>
+          <button class="sc-btn" data-sc="precool_10m">2. 10-Min Pre-Cool</button>
+          <button class="sc-btn" data-sc="full_lab_daylight">3. Full Lab + Daylight</button>
+          <button class="sc-btn" data-sc="short_break">4. Short Break (&le;10m)</button>
+          <button class="sc-btn" data-sc="long_vacancy">5. Long Vacancy (&gt;10m)</button>
+          <button class="sc-btn warn" data-sc="door_open_alert">6. Door Open (&gt;3m)</button>
+          <button class="sc-btn danger" data-sc="peak_surge_15m">7. 15-Min Peak Surge</button>
+          <button class="sc-btn danger" data-sc="phantom_anomaly">8. After-Hours Phantom</button>
+          <button class="sc-btn wide" data-sc="failsafe_power_cut">9. ESP32 Power-Cut Fail-Safe Drill</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Live Sensor Inputs</h3>
+        <div class="slider-stack">
+          <div class="sl-row">
+            <label for="sl-students">CV Students <strong id="lbl-students">24</strong> / 30</label>
+            <input type="range" id="sl-students" min="0" max="30" value="24" />
+          </div>
+          <div class="sl-row">
+            <label for="sl-lux">BH1750 Daylight <strong id="lbl-lux">485</strong> lx</label>
+            <input type="range" id="sl-lux" min="0" max="900" step="10" value="485" />
+          </div>
+          <div class="sl-row">
+            <label for="sl-outtemp">Outdoor Temp <strong id="lbl-outtemp">31.5</strong> &deg;C</label>
+            <input type="range" id="sl-outtemp" min="18" max="44" step="0.5" value="31.5" />
+          </div>
+          <div class="sl-row">
+            <label for="sl-gap">Next Lab Gap <strong id="lbl-gap">0</strong> min</label>
+            <input type="range" id="sl-gap" min="0" max="60" value="0" />
+          </div>
+          <div class="sl-row">
+            <label for="sl-surge">Peak Surge <strong id="lbl-surge">0.0</strong> kW</label>
+            <input type="range" id="sl-surge" min="0" max="6" step="0.2" value="0" />
+          </div>
+          <div class="sl-row">
+            <label for="sl-phantom">Phantom Load <strong id="lbl-phantom">0.0</strong> kW</label>
+            <input type="range" id="sl-phantom" min="0" max="5" step="0.2" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Hardware Fault Injection</h3>
+        <label class="check-row">
+          <input type="checkbox" id="chk-door" />
+          <span>Door Propped Open (MC-38 Reed Switch)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="chk-offline" />
+          <span>Cut ESP32 Power (Verify Fail-Safe NC Hold)</span>
+        </label>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Live Algorithm Diagnostics</h3>
+        <div class="diag-box">
+          <div id="eq-live">P&#772;<sub>15m</sub> = 6.90 kW &le; 8.00 kW (Min 6/15)</div>
+          <div id="elec-meta">221.2 V &middot; 30.8 A &middot; PF 0.94 &middot; iForest: Normal</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== RBAC 1-HOUR HVAC OVERRIDE MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="override-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Manual HVAC Override</h2>
+          <p>1-hour bounded pause &middot; NIST SP 800-228 RBAC logged</p>
+        </div>
+        <button class="icon-close" id="btn-close-modal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="rbac-login-box">
+          <p class="body-note">
+            Sign in to apply a bounded 1-hour setpoint override. Demo credentials:
+            <code>instructor</code> / <code>msa2026</code>.
+          </p>
+          <div class="form-stack">
+            <input type="text" class="field-input" id="auth-user" value="instructor" placeholder="Username" />
+            <input type="password" class="field-input" id="auth-pass" value="msa2026" placeholder="Password" />
+          </div>
+          <button class="btn-primary full-w" id="btn-login" type="button">Authenticate Session</button>
+          <div class="auth-msg" id="auth-msg"></div>
+        </div>
+
+        <div id="rbac-override-box" class="hidden">
+          <div class="rbac-ok-banner" id="rbac-user-info">Authenticated</div>
+          <div class="sl-row" style="margin: 16px 0;">
+            <label for="sl-ov-sp">Manual Split-AC Setpoint: <strong id="lbl-ov-sp">21</strong> &deg;C (60 min)</label>
+            <input type="range" id="sl-ov-sp" min="18" max="26" value="21" />
+          </div>
+          <div class="btn-group">
+            <button class="btn-accent" id="btn-set-override" type="button" style="flex:1">Apply 1-Hr Override</button>
+            <button class="btn-secondary" id="btn-cancel-override" type="button">Resume Auto</button>
+          </div>
+          <div class="override-note" id="override-status">Autonomous CV + Timetable control active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Feedback -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/engine.js?v=3"></script>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>
