@@ -4,7 +4,7 @@ module.exports = (req, res) => {
     ok: true,
     supabaseUrl: process.env.SUPABASE_URL || "",
     supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY || "",
-    labId: "Lab B-204",
+    labId: "Lab D-201",
     deployment: "vercel-supabase",
   });
 };

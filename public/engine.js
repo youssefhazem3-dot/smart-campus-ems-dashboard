@@ -56,7 +56,7 @@ class SupabaseLedger {
   async logCommand(subsystem, target_actuator, command_value, reason, outcome = "EXECUTED", actor = "EdgeController") {
     const entry = {
       ts: new Date().toISOString(),
-      lab_id: "Lab B-204",
+      lab_id: "Lab D-201",
       subsystem,
       target_actuator,
       command_value,
@@ -79,7 +79,7 @@ class SupabaseLedger {
           Prefer: "return=minimal",
         },
         body: JSON.stringify({
-          lab_id: "Lab B-204",
+          lab_id: "Lab D-201",
           subsystem,
           target_actuator,
           command_value,
@@ -103,7 +103,7 @@ class SupabaseLedger {
           Prefer: "return=minimal",
         },
         body: JSON.stringify({
-          lab_id: "Lab B-204",
+          lab_id: "Lab D-201",
           power_kw: state.electrical.power_kw,
           projected_15m_kw: state.peak_forecast.projected_15m_kw,
           voltage_v: state.electrical.voltage_v,
@@ -133,7 +133,7 @@ class SupabaseLedger {
           Prefer: "return=minimal",
         },
         body: JSON.stringify({
-          lab_id: "Lab B-204",
+          lab_id: "Lab D-201",
           username,
           role,
           setpoint_c,
@@ -619,7 +619,7 @@ class WholeLabSimEngine {
 
     return {
       lab: {
-        id: "Lab B-204",
+        id: "Lab D-201",
         name: "CSE Computer Lab",
         capacity: 30,
         sim_clock: `${String(this.sim_hour).padStart(2, "0")}:${String(this.sim_minute).padStart(2, "0")}`,

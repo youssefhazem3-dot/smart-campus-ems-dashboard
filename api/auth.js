@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
           Prefer: "return=minimal",
         },
         body: JSON.stringify({
-          lab_id: "Lab B-204",
+          lab_id: "Lab D-201",
           subsystem: "Auth",
           target_actuator: "RBAC_Gateway",
           command_value: "LOGIN_OK",
